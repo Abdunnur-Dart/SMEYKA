@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Мультиплеер Змейка - WebRTC + Firebase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🐍 Мультиплеер Змейка</h1>
+            <div class="status">
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    Подключение к Firebase...
+                </div>
+                <div class="player-info">
+                    <span>🎮 Игрок: </span>
+                    <input type="text" id="playerName" maxlength="15" placeholder="Ваше имя">
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="600" height="400"></canvas>
+        
+        <div class="controls">
+            <div class="scoreboard">
+                <h3>🏆 Счет</h3>
+                <div id="scores"></div>
+            </div>
+            <div class="instructions">
+                <h3>📱 Управление</h3>
+                <div class="control-buttons">
+                    <button class="ctrl-btn" data-dir="UP">▲</button>
+                    <button class="ctrl-btn" data-dir="LEFT">◀</button>
+                    <button class="ctrl-btn" data-dir="DOWN">▼</button>
+                    <button class="ctrl-btn" data-dir="RIGHT">▶</button>
+                </div>
+                <p class="key-hint">Или используй стрелки на клавиатуре</p>
+                <div class="players-online" id="playersOnline">
+                    <small>Онлайн: <span id="onlineCount">0</span></small>
+                </div>
+            </div>
+        </div>
+        
+        <div id="gameOverModal" class="modal">
+            <div class="modal-content">
+                <h2>💀 Игра окончена</h2>
+                <p>Ваш счет: <span id="finalScore">0</span></p>
+                <button onclick="location.reload()">Играть снова</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase SDK -->
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase/app": "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js",
+                "firebase/database": "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js"
+            }
+        }
+    </script>
+    
+    <script type="module" src="game.js"></script>
+</body>
+</html>
